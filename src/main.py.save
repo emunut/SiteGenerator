@@ -1,0 +1,51 @@
+import os
+import shutil
+from copystatic import copy_files_recursive
+from textnode import TextNode, TextType
+import os
+import shutil
+from copystatic import copy_files_recursive
+from textnode import TextNode, TextType
+
+def main():
+    # 1. Check if 'public' exists. If so, shutil.rmtree() it.
+    if os.path.exists("public"):
+        shutil.rmtree("public")
+        print("Removed existing 'public' directory.")
+
+    # 2. Call your recursive function:
+    copy_files_recursive("static", "public")
+
+    """Creates and prints a dummy TextNode object."""
+    # Create a TextNode object with dummy values
+    node = TextNode(
+        "This is some anchor text",
+        TextType.LINK,
+        "https://www.boot.dev"
+    )
+
+    # Print the object to verify the __repr__ method
+    print(node)
+def main():
+    # 1. Check if 'public' exists. If so, shutil.rmtree() it.
+    if os.path.exists("public"):
+        shutil.rmtree("public")
+        print("Removed existing 'public' directory.")
+
+    # 2. Call your recursive function:
+    copy_files_recursive("static", "public")
+    
+    """Creates and prints a dummy TextNode object."""
+    # Create a TextNode object with dummy values
+    node = TextNode(
+        "This is some anchor text",
+        TextType.LINK,
+        "https://www.boot.dev"
+    )
+
+    # Print the object to verify the __repr__ method
+    print(node)
+
+
+if __name__ == "__main__":
+    main()
