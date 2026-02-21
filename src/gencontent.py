@@ -18,7 +18,7 @@ def extract_title(markdown: str) -> str:
             return m.group(1).strip()
     raise ValueError("No h1 header found in markdown")
 
-def generate_page(from_path, template_path, dest_path):
+def generate_page(from_path, template_path, dest_path, basepath):
     # 1. Read files
     with open(from_path, "r") as f:
         markdown_content = f.read()
@@ -30,7 +30,7 @@ def generate_page(from_path, template_path, dest_path):
     html_content = markdown_to_html_node(markdown_content).to_html()
 
     # 3. Replace the placeholders (This is what you're changing!)
-    final_html = template.replace("{{ Title }}", title).replace("{{ Content }}", html_content)
+    final_html = template.replace("{{ Title }}", title).replace("{{ Content }}", html_content).replace('href="/', f'href="{basepath}').replace('src="/', f'src="{basepath}')
 
     # 4. Write the final result to the destination
     with open(dest_path, "w") as f:
@@ -66,7 +66,7 @@ def markdown_to_html(markdown_text):
     html_text = '\n'.join(processed_lines)
     return html_text
 
-def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
+def generate_pages_recursive(dir_path_content, template_path, dest_dir_path, basepath):
     
     for item_name in os.listdir(dir_path_content):
         current_content_path = os.path.join(dir_path_content, item_name)
@@ -79,13 +79,13 @@ def generate_pages_recursive(dir_path_content, template_path, dest_dir_path):
             if not os.path.exists(output_dir):
                 os.makedirs(output_dir)
 
-            generate_page(current_content_path, template_path, output_file_path)
+            generate_page(current_content_path, template_path, output_file_path, basepath)
 
         elif os.path.isdir(current_content_path):
             if not os.path.exists(current_dest_path):
                 os.makedirs(current_dest_path)
                 
-            generate_pages_recursive(current_content_path, template_path, current_dest_path)
+            generate_pages_recursive(current_content_path, template_path, current_dest_path, basepath)
 
 def main():
     content_dir = "content"
